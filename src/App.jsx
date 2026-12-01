@@ -68,7 +68,6 @@ function App() {
             <div key={img}>
               <img
                 src={`/stylesImage/${img.file}`}
-                alt=""
                 onClick={(e) => {
                   setStyle(e.target);
                 }}
