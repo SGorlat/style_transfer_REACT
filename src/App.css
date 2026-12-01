@@ -1,0 +1,8 @@
+.wii {
+  display: flex;
+  flex-direction: row;
+}
+
+.img-style img {
+  height: 150px;
+}
