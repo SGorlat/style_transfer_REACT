@@ -43,6 +43,7 @@ function App() {
   return (
     <>
       <section className="content">
+        <h1>TRANSFORMA EL ESTILO DE TU IMAGEN</h1>
         <div className="insert">
           <label htmlFor="image-user" style={{ marginRight: "20px" }}>
             Insertar imagen:
