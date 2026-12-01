@@ -15,6 +15,7 @@ function App() {
 
   const [imageOriginal, setImageOriginal] = useState(null);
   const [style, setStyle] = useState(null);
+  const [converted, setConverted] = useState(false);
 
   const imgRef = useRef(null); // ref a la imagen del user
   const canvasRef = useRef(null);
@@ -28,6 +29,15 @@ function App() {
     canvasRef.current.width = result.width;
     canvasRef.current.height = result.height;
     canvasRef.current.getContext("2d").putImageData(result, 0, 0);
+    setConverted(true);
+  };
+
+  const handleDownload = () => {
+    const url = canvasRef.current.toDataURL("image/png");
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "imagen-estilizada.png";
+    link.click();
   };
 
   return (
@@ -62,6 +72,12 @@ function App() {
                 onClick={(e) => {
                   setStyle(e.target);
                 }}
+                style={{
+                  border:
+                    style && style.src.includes(img.file)
+                      ? "3px solid #4A90D9"
+                      : "3px solid transparent",
+                }}
               />
               <p style={{ textAlign: "center" }}>{img.title}</p>
             </div>
@@ -72,6 +88,11 @@ function App() {
         </button>
       </section>
       <canvas id="stylized" ref={canvasRef}></canvas>
+      {converted && (
+        <button type="button" onClick={handleDownload}>
+          Descargar
+        </button>
+      )}
     </>
   );
 }
