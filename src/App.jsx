@@ -4,13 +4,13 @@ import * as mi from "@magenta/image";
 
 function App() {
   const imgStyle = [
-    "anime.webp",
-    "baroque.webp",
-    "charcoal-sketch.webp",
-    "illustration.webp",
-    "line-art.webp",
-    "oil-painting.webp",
-    "pop-art.webp",
+    { title: "Anime", file: "anime.webp" },
+    { title: "Barroco", file: "baroque.webp" },
+    { title: "Sketch", file: "charcoal-sketch.webp" },
+    { title: "Ilustración", file: "illustration.webp" },
+    { title: "Line-Art", file: "line-art.webp" },
+    { title: "Óleo", file: "oil-painting.webp" },
+    { title: "Pop-Art", file: "pop-art.webp" },
   ];
 
   const [imageOriginal, setImageOriginal] = useState(null);
@@ -25,42 +25,53 @@ function App() {
     await model.initialize();
 
     const result = await model.stylize(imgRef.current, style);
+    canvasRef.current.width = result.width;
+    canvasRef.current.height = result.height;
     canvasRef.current.getContext("2d").putImageData(result, 0, 0);
   };
 
   return (
     <>
-      <div>
-        <label htmlFor="image-user">Insertar imagen:</label>
-        <input
-          type="file"
-          name="image-user"
-          id="image-user"
-          onChange={(e) => {
-            setImageOriginal(e.target.files[0]);
-          }}
-        />
+      <section className="content">
+        <div className="insert">
+          <label htmlFor="image-user" style={{ marginRight: "20px" }}>
+            Insertar imagen:
+          </label>
+          <input
+            type="file"
+            name="image-user"
+            id="image-user"
+            onChange={(e) => {
+              setImageOriginal(e.target.files[0]);
+            }}
+          />
+        </div>
         {imageOriginal && (
-          <img ref={imgRef} src={URL.createObjectURL(imageOriginal)} />
+          <img
+            ref={imgRef}
+            src={URL.createObjectURL(imageOriginal)}
+            className="img-uploaded"
+          />
         )}
-        <div className="wii">
+        <div className="img-style">
           {imgStyle.map((img) => (
-            <div key={img} className="img-style">
+            <div key={img}>
               <img
-                src={`/stylesImage/${img}`}
+                src={`/stylesImage/${img.file}`}
                 alt=""
                 onClick={(e) => {
                   setStyle(e.target);
                 }}
               />
+              <p style={{ textAlign: "center" }}>{img.title}</p>
             </div>
           ))}
         </div>
         <button type="button" onClick={handleClick}>
           Convertir
         </button>
-      </div>
-      <canvas id="stylized" height={"256px"} ref={canvasRef}></canvas>
+      </section>
+      <canvas id="stylized" ref={canvasRef}></canvas>
     </>
   );
 }

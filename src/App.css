@@ -1,8 +1,42 @@
-.wii {
+.content {
+  margin-top: 50px;
+}
+
+.insert {
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.img-uploaded {
+  display: block;
+  margin: 0 auto;
+  margin-top: 25px;
+  margin-bottom: 25px;
+}
+
+.img-style {
   display: flex;
   flex-direction: row;
+  gap: 10px;
 }
 
 .img-style img {
   height: 150px;
+  border: 4px solid black;
+}
+
+canvas {
+  display: block;
+  margin: 0 auto;
+  margin-top: 25px;
+  margin-bottom: 25px;
+}
+
+button {
+  font-size: 20px;
+  display: block;
+  margin: 0 auto;
+  background-color: rgb(99, 99, 240);
+  color: rgb(245, 243, 241);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
 }
